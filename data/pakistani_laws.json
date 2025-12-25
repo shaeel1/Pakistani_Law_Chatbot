@@ -1,0 +1,52 @@
+import json
+
+sections = [
+    {
+        "category": "Criminal Law",
+        "act": "Pakistan Penal Code",
+        "year": 1860,
+        "section": "302",
+        "title": "Punishment for murder",
+        "description": "Punishment for murder is death or life imprisonment."
+    }
+]
+
+question_templates = [
+    "What is {title} under Pakistani law?",
+    "What punishment is given under Section {section}?",
+    "Is Section {section} bailable?",
+    "Is Section {section} cognizable?",
+    "Which court hears cases under Section {section}?",
+    "Can FIR be registered for Section {section}?",
+    "What is the maximum punishment for Section {section}?",
+    "Is compromise allowed under Section {section}?",
+    "What evidence is required for Section {section}?",
+    "Is Section {section} a serious offense?"
+]
+
+questions = []
+qid = 1
+
+for sec in sections:
+    for template in question_templates:
+        questions.append({
+            "id": f"PK_LAW_{qid:03}",
+            "category": sec["category"],
+            "act": sec["act"],
+            "year": sec["year"],
+            "section": sec["section"],
+            "question": template.format(**sec),
+            "answer": sec["description"],
+            "keywords": [sec["section"], sec["act"]],
+            "language": "en"
+        })
+        qid += 1
+
+final_data = {
+    "country": "Pakistan",
+    "total_questions": len(questions),
+    "questions": questions
+}
+
+with open("pakistani_law_qa.json", "w", encoding="utf-8") as f:
+    json.dump(final_data, f, indent=2)
